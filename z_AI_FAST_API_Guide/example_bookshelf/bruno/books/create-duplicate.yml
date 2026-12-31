@@ -1,0 +1,27 @@
+info:
+  name: Create it again (409)
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/books"
+  body:
+    type: json
+    data: |-
+      {
+        "isbn": "{{isbn}}",
+        "title": "Dune",
+        "author": "Frank Herbert",
+        "year": 1965
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "409"
+    - expression: res.body.error.code
+      operator: eq
+      value: "isbn_exists"

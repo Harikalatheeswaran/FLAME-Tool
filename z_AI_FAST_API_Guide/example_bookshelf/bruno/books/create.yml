@@ -1,0 +1,41 @@
+info:
+  name: Create a book
+  type: http
+  seq: 1
+  tags:
+    - smoke
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/books"
+  body:
+    type: json
+    data: |-
+      {
+        "isbn": "{{isbn}}",
+        "title": "Dune",
+        "author": "Frank Herbert",
+        "year": 1965
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        // A new 13-digit ISBN each time, so the request can be sent again and again.
+        bru.setVar("isbn", String(Date.now()).padStart(13, "0"));
+    - type: after-response
+      code: |-
+        // Remember the id for the requests that follow.
+        bru.setVar("bookId", res.body.id);
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body.copies
+      operator: eq
+      value: "1"
+    - expression: res.headers.location
+      operator: contains
+      value: "/v1/books/"

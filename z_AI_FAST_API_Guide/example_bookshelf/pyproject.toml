@@ -1,0 +1,46 @@
+[project]
+name = "bookshelf"
+version = "0.1.0"
+description = "Example for the FastAPI guide: a small library API on PostgreSQL"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.20",
+    "fastapi[standard]>=0.170",
+    "psycopg[binary]>=3.3",
+    "pydantic-settings>=2.16",
+    "sqlalchemy>=2.1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18",
+    "pytest>=9.2",
+    "pytest-cov>=7.1",
+    "ruff>=0.17",
+]
+# Only the guide's notebooks need these.
+notebooks = [
+    "asammdf>=8.8",
+    "ipykernel>=7.4",
+    "pwdlib[argon2]>=0.4",
+    "pyjwt>=2.15",
+]
+
+[build-system]
+requires = ["uv_build>=0.10,<0.15"]
+build-backend = "uv_build"
+
+[tool.uv]
+default-groups = ["dev", "notebooks"]
+
+[tool.fastapi]
+entrypoint = "bookshelf.main:app"
+
+[tool.pytest]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers"]
+markers = ["db: needs a running PostgreSQL"]
+
+[tool.ruff]
+line-length = 100

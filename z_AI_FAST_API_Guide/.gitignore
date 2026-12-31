@@ -1,0 +1,11 @@
+# Everything the guide creates on your computer but Git must not see.
+.venv/
+.env
+!.env.example
+*.mf4
+_scratch/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.ipynb_checkpoints/

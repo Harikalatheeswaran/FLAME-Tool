@@ -1,0 +1,24 @@
+info:
+  name: Get the book
+  type: http
+  seq: 4
+  tags:
+    - smoke
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v1/books/:book_id"
+  params:
+    - name: book_id
+      value: "{{bookId}}"
+      type: path
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.title
+      operator: eq
+      value: "Dune"

@@ -1,0 +1,19 @@
+info:
+  name: Delete the book
+  type: http
+  seq: 7
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/v1/books/:book_id"
+  params:
+    - name: book_id
+      value: "{{bookId}}"
+      type: path
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "204"

@@ -1,0 +1,30 @@
+info:
+  name: Create with bad data (422)
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/books"
+  body:
+    type: json
+    data: |-
+      {
+        "isbn": "123",
+        "title": "",
+        "author": "Frank Herbert",
+        "year": "soon"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("every wrong field is named", function () {
+          expect(res.body.error.fields).to.have.all.keys("body.isbn", "body.title", "body.year");
+        });
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "422"

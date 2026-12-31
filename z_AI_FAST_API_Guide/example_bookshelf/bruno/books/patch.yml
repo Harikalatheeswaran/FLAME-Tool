@@ -1,0 +1,31 @@
+info:
+  name: Change the number of copies
+  type: http
+  seq: 6
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/v1/books/:book_id"
+  params:
+    - name: book_id
+      value: "{{bookId}}"
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "copies": 2
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.copies
+      operator: eq
+      value: "2"
+    - expression: res.body.title
+      operator: eq
+      value: "Dune"

@@ -1,0 +1,29 @@
+info:
+  name: List books by author
+  type: http
+  seq: 5
+  tags:
+    - smoke
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v1/books?author=Frank Herbert&limit=5"
+  params:
+    - name: author
+      value: "Frank Herbert"
+      type: query
+    - name: limit
+      value: "5"
+      type: query
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.items
+      operator: isNotEmpty
+    - expression: res.body.limit
+      operator: eq
+      value: "5"
